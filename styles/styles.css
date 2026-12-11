@@ -94,9 +94,9 @@ main > .section:first-child picture:first-child img {
 @media (width >= 700px) {
   main > .section:first-child p:has(picture):first-of-type,
   main > .section:first-child picture:first-child {
-    float: left;
+    float: right;
     width: min(42%, 440px);
-    margin: 0 2.5rem 1rem 0;
+    margin: 0 0 1rem 2.5rem;
   }
   main > .section:first-child p:has(picture):first-of-type img,
   main > .section:first-child picture:first-child img { max-width: 100%; }
