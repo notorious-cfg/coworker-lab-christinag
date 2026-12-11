@@ -66,8 +66,16 @@ main .section { padding-inline: var(--section-pad-inline); }
 /* ---- Hero ---------------------------------------------------------------- */
 main > .section:first-child {
   background: linear-gradient(180deg, #eaf2fb 0%, var(--vyb-bg) 100%);
-  text-align: center;
   padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+/* Center only the hero lockup: the H1, the two lines after it, and the CTA.
+   Everything from the CAIDS H2 onward stays left-aligned. */
+main > .section:first-child h1,
+main > .section:first-child h1 + p,
+main > .section:first-child h1 + p + p,
+main > .section:first-child h1 ~ p:has(a[href="#start"]) {
+  text-align: center;
 }
 
 main h1 { font-size: var(--heading-font-size-xxl); }
@@ -104,8 +112,17 @@ main .button:hover {
   transform: translateY(-1px);
 }
 
-/* ---- Symptom checklist --------------------------------------------------- */
-main ul li { margin-bottom: 0.4em; }
+/* ---- Symptom checklist (left-aligned) ------------------------------------ */
+/* The CAIDS section: heading, intro and list all flush left */
+main .section ul {
+  text-align: left;
+  list-style-position: outside;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: 0;          /* don't center the list block */
+  padding-left: 1.25rem;     /* keep bullets next to their text */
+}
+main ul li { margin-bottom: 0.4em; text-align: left; }
 main ul li::marker { color: var(--vyb-mint); }
 
 /* ---- Columns (How it works): stacked on mobile --------------------------- */
