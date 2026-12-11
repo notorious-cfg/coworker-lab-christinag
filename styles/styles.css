@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Vybcodol theme
-   Drop into styles/styles.css (or import after it). Whole-page pharma styling:
-   warm off-white background, clinical-blue/mint/coral palette, serif headlines.
+   Vybcodol theme — responsive (mobile-first)
+   Drop into styles/styles.css (or import after it).
+   Base rules target small screens; breakpoints enhance upward.
    ========================================================================== */
 
 :root {
   /* Brand palette */
-  --vyb-blue: #2b6cb0;       /* clinical blue – trust, authority */
+  --vyb-blue: #2b6cb0;
   --vyb-blue-dark: #1a4d80;
-  --vyb-mint: #7fb8a4;       /* sage/mint – relief, wellness */
-  --vyb-coral: #f0845c;      /* capsule coral – CTAs, energy */
+  --vyb-mint: #7fb8a4;
+  --vyb-coral: #f0845c;
   --vyb-coral-dark: #d96a44;
-  --vyb-bg: #f7faff;         /* warm off-white (replaces plain white) */
-  --vyb-surface: #ffffff;    /* cards / raised surfaces */
-  --vyb-ink: #1a202c;        /* body text */
-  --vyb-fine: #8a93a3;       /* fine-print gray */
+  --vyb-bg: #f7faff;
+  --vyb-surface: #ffffff;
+  --vyb-ink: #1a202c;
+  --vyb-fine: #8a93a3;
 
   /* Map onto the EDS boilerplate variables */
   --background-color: var(--vyb-bg);
@@ -24,16 +24,18 @@
   --link-color: var(--vyb-blue);
   --link-hover-color: var(--vyb-blue-dark);
 
-  /* Typography */
   --heading-font-family: Lora, Georgia, "Times New Roman", serif;
   --body-font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --heading-font-size-xxl: 3rem;
-  --heading-font-size-xl: 2.25rem;
-  --heading-font-size-l: 1.75rem;
-  --heading-font-size-m: 1.375rem;
-  --body-font-size-m: 1.125rem;
+  /* Fluid type: clamp(min, viewport-scaled, max) */
+  --heading-font-size-xxl: clamp(2rem, 5vw + 1rem, 3.5rem);
+  --heading-font-size-xl:  clamp(1.6rem, 3vw + 0.8rem, 2.25rem);
+  --heading-font-size-l:   clamp(1.35rem, 2vw + 0.7rem, 1.75rem);
+  --heading-font-size-m:   clamp(1.2rem, 1.2vw + 0.7rem, 1.375rem);
+  --body-font-size-m: clamp(1rem, 0.4vw + 0.95rem, 1.125rem);
   --body-font-size-s: 1rem;
+
+  --section-pad-inline: clamp(1rem, 4vw, 3rem);
 }
 
 /* ---- Base ---------------------------------------------------------------- */
@@ -41,50 +43,59 @@ body {
   background-color: var(--vyb-bg);
   color: var(--vyb-ink);
   font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
   line-height: 1.6;
 }
+
+img, picture { max-width: 100%; height: auto; display: block; }
 
 h1, h2, h3, h4 {
   font-family: var(--heading-font-family);
   color: var(--vyb-blue-dark);
   line-height: 1.15;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 a:any-link { color: var(--link-color); }
 a:hover { color: var(--link-hover-color); }
 
+/* Keep every section's content within the viewport with comfortable gutters */
+main .section { padding-inline: var(--section-pad-inline); }
+
 /* ---- Hero ---------------------------------------------------------------- */
-main .section.hero-container,
 main > .section:first-child {
   background: linear-gradient(180deg, #eaf2fb 0%, var(--vyb-bg) 100%);
   text-align: center;
+  padding-block: clamp(2rem, 6vw, 4rem);
 }
 
 main h1 { font-size: var(--heading-font-size-xxl); }
+main h2 { font-size: var(--heading-font-size-xl); }
+main h3 { font-size: var(--heading-font-size-l); }
 
-/* Drug name + phonetics lockup under it */
 main h1 + p em { color: var(--vyb-mint); font-style: italic; }
 
-/* Tagline – the line right after the phonetics */
+/* Tagline */
 main h1 + p + p {
-  font-size: 1.5rem;
+  font-size: clamp(1.15rem, 2vw + 0.6rem, 1.5rem);
   font-weight: 600;
   color: var(--vyb-blue);
 }
 
-/* ---- Primary CTA (styled as a capsule) ----------------------------------- */
+/* ---- Primary CTA (capsule) ----------------------------------------------- */
 main a[href="#start"],
 main .button {
   display: inline-block;
   background-color: var(--vyb-coral);
   color: #fff;
   padding: 0.75em 2em;
-  border-radius: 999px;      /* capsule shape */
+  border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(240, 132, 92, 0.35);
   transition: background-color 0.2s, transform 0.2s;
+  max-width: 100%;
 }
 main a[href="#start"]:hover,
 main .button:hover {
@@ -97,18 +108,30 @@ main .button:hover {
 main ul li { margin-bottom: 0.4em; }
 main ul li::marker { color: var(--vyb-mint); }
 
-/* ---- Columns (How it works) ---------------------------------------------- */
+/* ---- Columns (How it works): stacked on mobile --------------------------- */
+main .columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
 main .columns img {
+  width: 100%;
   border-radius: 12px;
   box-shadow: 0 6px 24px rgba(43, 108, 176, 0.12);
 }
 main .columns strong { color: var(--vyb-blue); }
 
-/* ---- Patient stories: cards ---------------------------------------------- */
+/* ---- Patient stories: cards (1-up on mobile) ----------------------------- */
 main .cards > ul,
-main .cards > div { gap: 1.5rem; }
-
-main .cards .cards-card-body,
+main .cards > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+main .cards > ul > li,
 main .cards > div > div {
   background: var(--vyb-surface);
   border: 1px solid #e3ebf5;
@@ -116,23 +139,49 @@ main .cards > div > div {
   box-shadow: 0 8px 28px rgba(43, 108, 176, 0.10);
   overflow: hidden;
 }
-main .cards img { border-radius: 16px 16px 0 0; }
+main .cards img { width: 100%; border-radius: 16px 16px 0 0; }
 main .cards strong { color: var(--vyb-blue-dark); }
+main .cards .cards-card-body { padding: 1rem 1.25rem 1.25rem; }
 
-/* "highlight" section (Patient stories) tinted band */
 main .section.highlight { background-color: var(--light-color); }
 
-/* ---- Important Safety Information: the fine-print wall -------------------- */
-main h3 + p {               /* the ISI paragraph following the h3 */
+/* ---- Important Safety Information: fine-print wall ----------------------- */
+main h3 + p {
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--vyb-fine);
-  text-align: justify;
   border-top: 2px solid #d9e2ee;
   padding-top: 1rem;
+  text-align: left;   /* justify only on wider screens, below */
 }
 
-/* ---- Responsive ---------------------------------------------------------- */
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+
+/* Tablet: cards go 2-up, columns side-by-side */
+@media (width >= 600px) {
+  main .columns > div { flex-direction: row; align-items: center; }
+  main .columns > div > div { flex: 1 1 0; }
+
+  main .cards > ul,
+  main .cards > div { grid-template-columns: repeat(2, 1fr); }
+
+  main h3 + p { text-align: justify; }
+}
+
+/* Desktop: cards 4-up (matches the four patient stories), roomier hero */
 @media (width >= 900px) {
-  main h1 { font-size: 3.5rem; }
+  main .cards > ul,
+  main .cards > div { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Large screens: cap line length so text doesn't sprawl */
+@media (width >= 1200px) {
+  main .section > div { max-width: 1100px; margin-inline: auto; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  main a[href="#start"], main .button { transition: none; }
 }
