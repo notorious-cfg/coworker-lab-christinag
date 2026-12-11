@@ -102,15 +102,28 @@ main > .section:first-child picture:first-child img {
     align-items: start;
   }
 
-  /* The image paragraph -> right column, spanning the hero text rows */
-  main > .section:first-child .default-content-wrapper > p:has(picture),
-  main > .section:first-child > div > p:has(picture) {
+  /* The image -> right column, pinned to the top row.
+     Element-agnostic: matches whatever direct child holds the picture
+     (a <p>, a <div>, or a bare <picture>). */
+  main > .section:first-child .default-content-wrapper > *:has(picture),
+  main > .section:first-child .default-content-wrapper > picture,
+  main > .section:first-child > div > *:has(picture),
+  main > .section:first-child > div > picture {
     grid-column: 2;
-    grid-row: 1 / span 5;   /* name + phonetics + tagline + desc + CTA */
+    grid-row: 1 / span 6;
     align-self: start;
     margin: 0;
   }
-  main > .section:first-child p:has(picture) img { max-width: 100%; }
+  main > .section:first-child *:has(picture) img,
+  main > .section:first-child picture img { max-width: 100%; }
+
+  /* Force the hero text into the left column so its top aligns with the image */
+  main > .section:first-child .default-content-wrapper > h1,
+  main > .section:first-child .default-content-wrapper > h1 ~ p:not(:has(picture)),
+  main > .section:first-child > div > h1,
+  main > .section:first-child > div > h1 ~ p:not(:has(picture)) {
+    grid-column: 1;
+  }
 
   /* Hero text reads better left-aligned beside the image */
   main > .section:first-child h1,
