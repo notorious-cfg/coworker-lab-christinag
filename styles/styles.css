@@ -78,6 +78,36 @@ main > .section:first-child h1 ~ p:has(a[href="#start"]) {
   text-align: center;
 }
 
+/* Hero image: cap its size (it's otherwise comically large) and center on mobile */
+main > .section:first-child picture:first-child img {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(43, 108, 176, 0.18);
+}
+
+/* On wider screens, place the image beside the name/tagline lockup */
+@media (width >= 700px) {
+  main > .section:first-child picture:first-child {
+    float: left;
+    width: min(42%, 440px);
+    margin: 0 2.5rem 1rem 0;
+  }
+  main > .section:first-child picture:first-child img { max-width: 100%; }
+
+  /* Text sitting next to the image reads better left-aligned */
+  main > .section:first-child h1,
+  main > .section:first-child h1 + p,
+  main > .section:first-child h1 + p + p,
+  main > .section:first-child h1 ~ p:has(a[href="#start"]) {
+    text-align: left;
+  }
+
+  /* Drop the float before the CAIDS block so it spans full width */
+  main > .section:first-child h2 { clear: both; }
+}
+
 main h1 { font-size: var(--heading-font-size-xxl); }
 main h2 { font-size: var(--heading-font-size-xl); }
 main h3 { font-size: var(--heading-font-size-l); }
